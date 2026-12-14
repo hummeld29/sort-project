@@ -1,6 +1,9 @@
 import random
+
+
 def generate_data(size):
-    return random.sample(range(1, 100), size)
+    return random.sample(range(1, 1000000000), size)
+
 
 def bubble_sort(data):
     n = len(data)
@@ -13,6 +16,8 @@ def bubble_sort(data):
                 data[j], data[j + 1] = data[j + 1], data[j]
                 swaps += 1
     return data, comparisons, swaps
+
+
 def selection_sort(data):
     n = len(data)
     comparisons = 0
@@ -27,6 +32,8 @@ def selection_sort(data):
             data[i], data[min_idx] = data[min_idx], data[i]
             swaps += 1
     return data, comparisons, swaps
+
+
 def insertion_sort(data):
     n = len(data)
     comparisons = 0
@@ -43,8 +50,39 @@ def insertion_sort(data):
     return data, comparisons, swaps
 
 
+def compare_algorithms(data):
+    algorithms = {
+        "Bubble Sort": bubble_sort,
+        "Selection Sort": selection_sort,
+        "Insertion Sort": insertion_sort,
+    }
+
+    results = {}
+    for name, algorithm in algorithms.items():
+        sorted_data, comparisons, swaps = algorithm(data.copy())
+        results[name] = {
+            "sorted_data": sorted_data,
+            "comparisons": comparisons,
+            "swaps": swaps,
+        }
+
+    return results
 
 
 def main():
-    input_choice = input("Enter '1' for random list or '2' for custom list: ")
-    pass
+
+    size = 20
+    data = generate_data(size)
+    print(f"Original Data: {data}")
+
+    results = compare_algorithms(data)
+
+    for name, result in results.items():
+        print(f"\n{name}:")
+        print(f"Sorted Data: {result['sorted_data']}")
+        print(f"Comparisons: {result['comparisons']}")
+        print(f"Swaps: {result['swaps']}")
+
+
+if __name__ == "__main__":
+    main()
