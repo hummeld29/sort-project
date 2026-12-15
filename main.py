@@ -1,8 +1,15 @@
 import random
 
-
 def generate_data(size):
-    return random.sample(range(1, 1000000000), size)
+    choice = input("want to input data? (y/n): ")
+    if choice == "y":
+        data = []
+        print("Enter data:")
+        for _ in range(size):
+            data.append(int(input()))
+        return data
+    else:
+        return random.sample(range(1, 100), size)
 
 
 def bubble_sort(data):
@@ -35,19 +42,21 @@ def selection_sort(data):
 
 
 def insertion_sort(data):
-    n = len(data)
+    arr = data.copy()
+    n = len(arr)
     comparisons = 0
     swaps = 0
     for i in range(1, n):
-        key = data[i]
         j = i - 1
-        while j >= 0 and data[j] > key:
+        while j >= 0:
             comparisons += 1
-            data[j + 1] = data[j]
-            swaps += 1
-            j -= 1
-        data[j + 1] = key
-    return data, comparisons, swaps
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swaps += 1
+                j -= 1
+            else:
+                break
+    return arr, comparisons, swaps
 
 
 def compare_algorithms(data):
@@ -70,18 +79,33 @@ def compare_algorithms(data):
 
 
 def main():
+    while True:
+        size = input("how manny data numbers you want or exit if you quit, click how many nums you have if you have your own data: ")
+        if size.lower() == 'exit':
+            print("Exiting the program.")
+            return
+        if int(size) <= 0:
+            print("Please enter a positive integer for the size.")
+            continue
+        if int(size) >= 100:
+            print("Please enter a size less than or equal to 100.")
+            continue
+        else:
+            size = int(size)
+            data = generate_data(size)
+            print(f"Original Data: {data}")
+            results = compare_algorithms(data)
 
-    size = 20
-    data = generate_data(size)
-    print(f"Original Data: {data}")
-
-    results = compare_algorithms(data)
-
-    for name, result in results.items():
-        print(f"\n{name}:")
-        print(f"Sorted Data: {result['sorted_data']}")
-        print(f"Comparisons: {result['comparisons']}")
-        print(f"Swaps: {result['swaps']}")
+            max_ = max(r['comparisons'] for r in results.values()) or 1
+            max_width = 50
+            for name, result in results.items():
+                comp = result['comparisons']
+                swap = result['swaps']
+                print(f"Sorted Data: {result['sorted_data']}")
+                comparison = "█" * int(comp / max_ * max_width)
+                swapy = "▒" * int(swap / max_ * max_width)
+                print(f"\n{name} Comparisons: {comparison} ({comp})")
+                print(f"{name} Swaps: {swapy} ({swap})")
 
 
 if __name__ == "__main__":
